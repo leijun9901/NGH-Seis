@@ -579,7 +579,7 @@
     "anticline_structural_trap"
   ],
   "rock_physics": {
-    "primary_family": "soft-frame pore-filling hydrate plus Wood brine-gas mixture and Gassmann substitution",
+    "primary_family": "Hybrid mineral-hydrate effective solid (Voigt-Reuss-Hill) and reduced fluid-filled porosity; empirical dry frame, Wood fluid mixing and Gassmann substitution",
     "hydrate_response_scale": [
       0.82,
       1.12
@@ -594,7 +594,7 @@
       0.9,
       1.0
     ],
-    "gas_mixing_family": "P-wave-modulus interpolation from Gassmann-Wood (0) to Gassmann-Hill (1); the frozen release samples the patchy end-member interval."
+    "gas_mixing_family": "P-wave-modulus interpolation between the Wood-based modulus and a prescribed Hill-type harmonic mixture of brine and gas-rich patch moduli. The gas-rich patch has 95% gas in the remaining fluid pore space. The mixing weight is the remaining-fluid gas fraction without division by 0.95."
   },
   "provenance": {
     "field_geometry": "EW0008 3-D PSDM, MGDS DOI 10.1594/IEDA/500090",
@@ -612,7 +612,7 @@
       "anticline": "Marine and Petroleum Geology 108 (2019) 249-271 and JGR Solid Earth doi:10.1029/2021JB022793",
       "discontinuous_bsr": "Earth and Planetary Science Letters 459 (2017) 157-169; doi:10.1016/j.epsl.2016.10.058",
       "fluid_chimney": "JGR Solid Earth doi:10.1002/2015JB012344 and doi:10.1029/2009JB007078",
-      "gas_patchiness_rock_physics": "Gassmann-Wood and Gassmann-Hill limiting mixtures; the sampled interpolation coefficient is released per realization"
+      "gas_patchiness_rock_physics": "Wood and Hill limits motivate the interpolation; patch composition and interpolation range are prescribed benchmark settings. The sampled coefficient is stored per realization."
     }
   },
   "morphology_acceptance": {

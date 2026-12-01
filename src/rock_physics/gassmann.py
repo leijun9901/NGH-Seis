@@ -34,9 +34,9 @@ def saturation_to_acoustic_properties(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Map porosity and pore saturations to Vp and bulk density.
 
-    Hydrate is treated as a pore-filling solid. Remaining pore fluid is a
-    Wood mixture of brine and gas. Gassmann substitution saturates a soft
-    critical-porosity dry-frame proxy.
+    Hydrate enters the effective solid through a mineral-hydrate Voigt-Reuss-Hill
+    average and reduces fluid-filled porosity. The empirical porosity law scales
+    the dry-frame moduli. Gassmann substitution uses a Wood brine-gas mixture.
     """
     phi = np.asarray(phi, dtype=np.float64)
     Sh = np.asarray(Sh, dtype=np.float64)

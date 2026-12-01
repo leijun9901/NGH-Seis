@@ -1,4 +1,4 @@
-"""Fair IID Task 1 input ablation with absolute train-only target scaling."""
+"""IID acoustic-property input ablation (manuscript Task 2) with absolute train-only target scaling."""
 
 from __future__ import annotations
 
@@ -176,7 +176,7 @@ def main():
         test = run_epoch(model, loaders["test"], device, calibration, amp=args.amp)
     result = {
         "dataset": "NGH-Seis v1.0",
-        "task": "Task 1 IID input ablation",
+        "task": "Acoustic-property IID input ablation (manuscript Task 2)",
         "method": "U-Net",
         "input_mode": args.mode,
         "target_parameterization": "absolute Vp and log(AI), standardized using IID training partition only",

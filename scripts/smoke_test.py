@@ -121,6 +121,10 @@ def main() -> None:
                 "status": "PASS",
                 "mode": "synthetic" if args.synthetic else "released-data",
                 "sample_id": int(task1["candidate_id"]),
+                "archive_output_keys": {
+                    "task1_output": "acoustic properties (manuscript Task 2)",
+                    "task2_output": "saturation (manuscript Task 1)",
+                },
                 "models": results,
             },
             indent=2,

@@ -1,4 +1,4 @@
-"""NGH-Seis v1.0 loader for Task 2 saturation estimation."""
+"""NGH-Seis v1.0 loader for manuscript Task 1 saturation estimation."""
 
 from __future__ import annotations
 

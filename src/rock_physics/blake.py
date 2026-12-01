@@ -36,10 +36,9 @@ def blake_prior_acoustic_properties(
     """Convert porosity and pore saturation to Vp and bulk density.
 
     ``gas_patchiness=None`` preserves the v1 empirical anomaly scaling.
-    Otherwise, the gas response is interpolated in P-wave modulus between the
-    Gassmann-Wood (uniform pore-fluid pressure) and Gassmann-Hill (separate
-    brine- and gas-saturated patches) end members.  The latter is an explicit
-    rock-physics nuisance parameter rather than an image augmentation.
+    With a specified patchiness, interpolate the Wood-based P-wave modulus and
+    a prescribed Hill-type harmonic mixture. After conversion to velocity,
+    adjust the hydrate-related increment using the two gas-free references.
     """
     zeros = np.zeros_like(Sh, dtype=np.float32)
     vp_brine, _ = saturation_to_acoustic_properties(
@@ -62,9 +61,8 @@ def blake_prior_acoustic_properties(
         remaining = np.maximum(1.0 - np.asarray(Sh, dtype=np.float64), 1.0e-8)
         gas_fraction = np.clip(np.asarray(Sg, dtype=np.float64) / remaining, 0.0, 0.95)
 
-        # A fully gas-saturated patch shares the hydrate-bearing frame with
-        # the brine patch.  Hill's isotropic mixture is harmonic in
-        # K_sat + 4G/3 when the patch shear moduli are equal.
+        # The gas-rich patch contains 95% gas in its fluid-filled pore space.
+        # Its harmonic mixing weight is gas_fraction, without division by 0.95.
         sg_gas_patch = (0.95 * remaining).astype(np.float32)
         vp_gas_patch, rho_gas_patch = saturation_to_acoustic_properties(
             phi, Sh, sg_gas_patch, water_mask, **BLAKE_SOFT_MUD_CONSTANTS

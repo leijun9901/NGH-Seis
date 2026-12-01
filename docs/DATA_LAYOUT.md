@@ -4,6 +4,8 @@ NGH-Seis v1.0 contains four linked files per realization. Spatial arrays use ver
 
 ## Identity and filenames
 
+Task numbers in this guide follow the manuscript. In frozen filenames, `task2` identifies saturation estimation (manuscript Task 1), and `task1` identifies acoustic-property reconstruction (manuscript Task 2). Some descriptive strings in the Science Data Bank archive retain the original terminology. The repository configuration describes the same numerical settings using the revised terminology.
+
 - `candidate_id`: immutable deterministic generation identity, formatted with four digits in filenames; gaps are intentional.
 - `release_index`: continuous public ordering from 1 to 1,000.
 
@@ -38,8 +40,8 @@ NGH-Seis v1.0 contains four linked files per realization. Spatial arrays use ver
 | `input_rtm_conditioned_unscaled` | 512 × 96, `float32` | quantitative adjoint-gradient input for Tasks 1 and 2 |
 | `input_rtm_display_only` | 512 × 96, `float32` | visualization only; never a quantitative input |
 | `input_display_scale` | scalar `float64` | per-image display metadata |
-| `auxiliary_Vp`, `migration_Vp` | 512 × 96, `float32` | m s⁻¹; Task 1 target source and second input |
-| `target_Sh`, `target_Sg` | 512 × 96, `float32` | dimensionless pore-volume fractions; Task 2 targets |
+| `auxiliary_Vp`, `migration_Vp` | 512 × 96, `float32` | m s⁻¹; Task 2 target source and second input |
+| `target_Sh`, `target_Sg` | 512 × 96, `float32` | dimensionless pore-volume fractions; Task 1 targets |
 | `valid_mask`, `loss_mask` | 512 × 96, `uint8` | support and loss/evaluation masks; not inputs |
 | `raw_representative_gather`, `processed_representative_gather` | 1501 × 128, `float32` | time × receiver visualization gathers |
 | `shot_x_m`, `receiver_x_m` | 25; 25 × 128, `float32` | source positions; shot × receiver positions, metres |

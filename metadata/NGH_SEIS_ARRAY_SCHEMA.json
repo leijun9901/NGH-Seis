@@ -29,7 +29,7 @@
       "observed_global_min": 0.0,
       "observed_global_max": 4773510.0,
       "unit": "kg/(m^2 s)",
-      "benchmark_role": "Task 1 AI target",
+      "benchmark_role": "Task 2 AI target",
       "range_definition": "observed minimum and maximum across all 1,000 accepted archives"
     },
     {
@@ -474,7 +474,7 @@
       "observed_global_min": 0.0,
       "observed_global_max": 2347.400390625,
       "unit": "m/s",
-      "benchmark_role": "Task 1 Vp target / auxiliary truth",
+      "benchmark_role": "Task 2 Vp target / auxiliary truth",
       "range_definition": "observed minimum and maximum across all 1,000 accepted archives"
     },
     {
@@ -620,7 +620,7 @@
       "observed_global_min": 0.0,
       "observed_global_max": 2350.0,
       "unit": "m/s",
-      "benchmark_role": "Task 1 second input and physical baseline",
+      "benchmark_role": "Task 2 second input and physical baseline",
       "range_definition": "observed minimum and maximum across all 1,000 accepted archives"
     },
     {
@@ -714,7 +714,7 @@
       "observed_global_min": 0.0,
       "observed_global_max": 0.06461939215660095,
       "unit": "fraction of total pore volume",
-      "benchmark_role": "Task 2 target",
+      "benchmark_role": "Task 1 target",
       "range_definition": "observed minimum and maximum across all 1,000 accepted archives"
     },
     {
@@ -733,7 +733,7 @@
       "observed_global_min": 0.0,
       "observed_global_max": 0.20936930179595947,
       "unit": "fraction of total pore volume",
-      "benchmark_role": "Task 2 target",
+      "benchmark_role": "Task 1 target",
       "range_definition": "observed minimum and maximum across all 1,000 accepted archives"
     },
     {

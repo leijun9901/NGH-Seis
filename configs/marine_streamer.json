@@ -95,8 +95,8 @@
   },
   "amplitude_protocol": {
     "synthetic": "one robust scale fitted only on the frozen synthetic training split",
-    "field": "separate label-free scalar/spectral calibration fitted only on designated EW0008 calibration crosslines",
-    "claim": "zero-label field calibration, not uncalibrated zero-shot",
+    "field": "For a field-transfer experiment, fit any separate label-free amplitude calibration only on designated calibration crosslines.",
+    "claim": "The released benchmarks evaluate synthetic realizations. Field prediction accuracy has not been established.",
     "held_out_field_crosslines_must_not_affect_calibration": true
   },
   "admitted_quality_evidence": [

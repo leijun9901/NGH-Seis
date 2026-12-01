@@ -43,9 +43,9 @@ File pattern: `data/geology/sample_NNNN_blake_geology.npz`
 | `phi_view` | 512×96 | float32 | fraction | Co-registered porosity view |
 | `Sh_view` | 512×96 | float32 | fraction of total pore volume | Co-registered hydrate target |
 | `Sg_view` | 512×96 | float32 | fraction of total pore volume | Co-registered free-gas target |
-| `Vp_view` | 512×96 | float32 | m s⁻¹ | Co-registered Task 1 target |
+| `Vp_view` | 512×96 | float32 | m s⁻¹ | Co-registered Task 2 target |
 | `rho_view` | 512×96 | float32 | kg m⁻³ | Co-registered density view |
-| `AI_view` | 512×96 | float32 | kg m⁻² s⁻¹ | Co-registered Task 1 target |
+| `AI_view` | 512×96 | float32 | kg m⁻² s⁻¹ | Co-registered Task 2 target |
 | `lithology_view` | 512×96 | float32 | dimensionless proxy | Co-registered facies proxy |
 | `valid_mask` | 512×96 | uint8 | 0 or 1 | Spatial support metadata |
 | `loss_mask` | 512×96 | uint8 | 0 or 1 | Loss/evaluation support; not an input |
@@ -77,10 +77,10 @@ File pattern: `data/training_pairs/sample_NNNN_training_pair25.npz`
 | `input_rtm_conditioned_unscaled` | 512×96 | float32 | adjoint-gradient amplitude | Primary quantitative RTM input for Tasks 1 and 2 |
 | `input_rtm_display_only` | 512×96 | float32 | clipped display scale | Visualization only; never a quantitative input |
 | `input_display_scale` | scalar | float64 | adjoint-gradient amplitude | Per-image display metadata only |
-| `target_Sh` | 512×96 | float32 | pore-volume fraction | Task 2 target |
-| `target_Sg` | 512×96 | float32 | pore-volume fraction | Task 2 target |
-| `auxiliary_Vp` | 512×96 | float32 | m s⁻¹ | Task 1 true-Vp target |
-| `migration_Vp` | 512×96 | float32 | m s⁻¹ | Task 1 second input and physical baseline |
+| `target_Sh` | 512×96 | float32 | pore-volume fraction | Task 1 target |
+| `target_Sg` | 512×96 | float32 | pore-volume fraction | Task 1 target |
+| `auxiliary_Vp` | 512×96 | float32 | m s⁻¹ | Task 2 true-Vp target |
+| `migration_Vp` | 512×96 | float32 | m s⁻¹ | Task 2 second input and physical baseline |
 | `valid_mask` | 512×96 | uint8 | 0 or 1 | Support metadata; not an input |
 | `loss_mask` | 512×96 | uint8 | 0 or 1 | Loss/evaluation mask; not an input |
 | `raw_representative_gather` | 1501×128 | float32 | solver pressure amplitude | Raw shot 13 for visualization |
@@ -92,8 +92,10 @@ Forty-nine regularly sampled realizations also contain `diagnostic_true_model_rt
 
 ## Benchmark tasks
 
-- Task 1, acoustic-property reconstruction: inputs are `input_rtm_conditioned_unscaled` and `migration_Vp`; targets are `auxiliary_Vp` and `AI_view`.
-- Task 2, hydrate/free-gas saturation estimation: input is `input_rtm_conditioned_unscaled`; targets are `target_Sh` and `target_Sg`.
+- Task 1 estimates hydrate and free-gas saturation from `input_rtm_conditioned_unscaled`; its targets are `target_Sh` and `target_Sg`.
+- Task 2 reconstructs `auxiliary_Vp` and `AI_view` from the RTM image and `migration_Vp`. The saturation-assisted model also uses normalized Task 1 predictions of Sh and Sg.
+
+These are the manuscript task numbers. The archived loader and calibration filenames retain their original numbering.
 
 `loss_mask` is applied only when computing loss and metrics. It is not a network input. The released quantitative RTM input is not normalized independently per realization. Use the training-only scale in `rtm_amplitude_calibration.json`; the frozen 99.5th-percentile scale is 23,492.95703125 with a clipping multiple of 4.
 
@@ -101,7 +103,7 @@ Forty-nine regularly sampled realizations also contain `diagnostic_true_model_rt
 
 - `iid_splits_80_10_10.json`: stratified 800/100/100 train/validation/test split, with 160/20/20 realizations from each family.
 - `structural_ood_leave_one_style_out.json`: five leave-one-family-out folds, each containing 720/80/200 train/validation/test realizations.
-- `task1_acoustic_calibration.json`: Task 1 statistics fitted using only the IID training subset.
+- `task1_acoustic_calibration.json`: Task 2 statistics fitted using only the IID training subset.
 - `accepted_manifest.json` and `scientific_data_manifest.jsonl`: public file inventory and per-file metadata.
 - `NGH_SEIS_ARRAY_SCHEMA.json`: machine-readable shapes, dtypes, units, roles, and observed extrema.
 - `checksums.sha256`: SHA-256 digest for all 4,000 data files.

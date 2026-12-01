@@ -22,7 +22,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--task", choices=("1", "2"), required=True)
+    parser.add_argument("--task", choices=("1", "2"), required=True,
+                        help="Archive numbering: 1 acoustic properties, 2 saturation. For manuscript numbering use reproduce_manuscript.py.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected", type=Path)
     parser.add_argument("--saturation-priors", type=Path, help="IID acoustic model with four input channels")

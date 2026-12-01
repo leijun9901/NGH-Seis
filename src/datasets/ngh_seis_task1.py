@@ -1,4 +1,4 @@
-"""Task 1 loader: (RTM, migration Vp) -> (true Vp, true AI)."""
+"""Acoustic reconstruction loader (manuscript Task 2): reference Vp and AI targets."""
 
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ class NGHSeisTask1Dataset(Dataset):
             self.log_ai_residual_std,
         )
         if any(not np.isfinite(value) or value <= 0.0 for value in values):
-            raise ValueError("Invalid Task 1 calibration")
+            raise ValueError("Invalid acoustic-property calibration")
         self.saturation_priors = saturation_priors
         if saturation_priors is not None and protocol != "iid":
             raise ValueError("The released saturation prior protocol uses the fixed IID split")
