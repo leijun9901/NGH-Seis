@@ -106,9 +106,10 @@ def build_blake_migration_model(
 ) -> tuple[np.ndarray, np.ndarray, dict]:
     """Build a Blake regional migration model using bathymetry only.
 
-    The 1600 to roughly 1800 m/s increase above the BSR follows the broad
-    Site-997 log/VSP trend. The BSR and gas velocity decrease are deliberately
-    excluded, keeping the model independent of the synthetic reservoir labels.
+    Blake Ridge observations informed the choice of a smooth depth trend.
+    Its coefficients were prescribed independently of the rock-physics reference
+    velocity, without fitting a Site 997 sonic or VSP profile. The only spatial
+    input from the realization is its seafloor depth.
     """
     seafloor = np.asarray(seafloor_m, dtype=np.float32)
     if seafloor.shape != (nx,):
@@ -121,7 +122,8 @@ def build_blake_migration_model(
     curvature = float(rng.uniform(2.0e-5, 6.0e-5))
     sediment = top_velocity + gradient * mbsf + curvature * mbsf * mbsf
 
-    # Only long-wavelength, independent estimation error is admitted.
+    # Centre the lateral perturbation around the prescribed trend. The trend
+    # itself can have a systematic offset from the reference velocity.
     perturbation = gaussian_filter(
         rng.normal(size=(nz, nx)).astype(np.float32), sigma=(75.0, 110.0), mode="reflect"
     )
@@ -142,6 +144,8 @@ def build_blake_migration_model(
     rho = np.full((nz, nx), 1800.0, dtype=np.float32)
     metadata = {
         "label_access": "picked synthetic bathymetry only; no Vp_true, rho_true, Sh, Sg, phi or BSR access",
+        # Frozen v1.0 provenance text. See docs/IMAGING_VALIDATION.md for the
+        # distinction between the regional design rationale and borehole fits.
         "regional_basis": "ODP Site 997 broad log/VSP trend: about 1600 m/s shallow and about 1800-2000 m/s near 450 mbsf",
         "top_velocity_m_s": top_velocity,
         "gradient_s_inv": gradient,

@@ -2,6 +2,12 @@
 
 The five selected controls (candidates 0001–0005, one per family) repeat migration with true Vp and unchanged constant density of 1,800 kg/m³. They isolate velocity from density. These are selected examples, not release-wide accuracy estimates.
 
+## Migration velocity and borehole observations
+
+The v1.0 metadata field `regional_basis` records the regional motivation for choosing a smooth, increasing migration velocity. The generator samples the intercept, gradient and curvature independently of the porosity and saturation fields used to compute reference velocity. Neither velocity prescription was fitted jointly to the borehole data. Across the loss-mask cells of the 800 IID training realizations, the mean migration and reference velocities are 1,911.97 and 1,721.64 m/s, respectively.
+
+Supplementary Figure S2 compares both prescriptions with sonic logs from Holes 994D, 995B and 997B and with VSP velocities from 994D and 995B. The nominal 997B VSP file was excluded because its internal header identifies 995B. The smooth trend exceeds much of the shallow sonic record and misses the deeper VSP velocity decrease. The synthetic background is slower than parts of the sonic record at 300–500 m below the seafloor.
+
 ## Definitions
 
 - **Geometric BSR:** archived `bsr_m - seafloor_m`. This prescribed reference need not be a material discontinuity or an observable BSR. Hydrate/gas coexistence and leakage prevent equating it with every reservoir edge.
