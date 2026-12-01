@@ -1,0 +1,3 @@
+# Figure 8 source fields
+
+The NPZ contains reference and predicted fields for the fixed IID test candidate 0017. Vp is in m/s, AI is in MRayl, and Sh and Sg are pore-volume fractions. Keys ending in `_pred` (or `_pred_MRayl`) are from the two-input DeepLabV3+ model; `vp` and `ai_mrayl` are from the four-input model with predicted saturations. A single loss mask selects the plotted cells. Reference fields are derived from [NGH-Seis v1.0](https://doi.org/10.57760/sciencedb.013j7). This derived example is shared under CC BY 4.0. Training and inference are described in [Benchmark reproduction](../../docs/REPRODUCIBILITY.md).

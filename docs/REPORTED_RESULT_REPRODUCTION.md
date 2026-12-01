@@ -1,4 +1,6 @@
-# Reproduce reported IID results
+# Original IID benchmark archive
+
+For the revised manuscript tables use [the current benchmark commands](REPRODUCIBILITY.md). The task numbers below follow the original source filenames.
 
 The versioned GitHub release contains both original IID U-Net checkpoints and evaluation fields for the complete fixed 100-realization IID test split. Each derived NPZ contains only fields needed by the unchanged loaders; array values, dtypes and shapes are preserved exactly. The manifest distinguishes derived-container hashes, original source-file hashes and array-level hashes. Frozen release metadata retain their original contents and original full-file hashes. This CC BY 4.0 test-only subset does not contain the 800-sample training partition or complete original geology/observation archives.
 

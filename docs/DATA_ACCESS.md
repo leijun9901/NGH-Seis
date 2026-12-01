@@ -10,7 +10,7 @@ NGH-Seis v1.0 is publicly available from Science Data Bank:
 - Data license: CC BY 4.0
 - Approximate size: 45.044 GB (41.951 GiB)
 
-Science Data Bank is the authoritative dataset source. GitHub contains code and lightweight metadata only.
+Science Data Bank is the authoritative dataset source. GitHub hosts the code, benchmark manifests, model weights and a compact evaluation subset.
 
 ## Expected extracted layout
 
@@ -40,21 +40,7 @@ NGH-Seis/
     └── NGH-Seis_v1.0/
 ```
 
-The benchmark scripts accept another location through `--release`. Supply the path to the downloaded release's `metadata` directory:
-
-```bash
-python scripts/train_ngh_seis_task1.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --model unet \
-  --output outputs/task1_iid_unet
-
-python scripts/train_ngh_seis_task2.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --model unet \
-  --output outputs/task2_iid_unet
-```
-
-The loaders infer the sibling `data/` directory from the supplied metadata path. Do not point `--release` at the GitHub `metadata/` mirror when running against real data; the loader needs the downloaded data files beside the downloaded metadata.
+Pass the extracted metadata directory to the [benchmark commands](REPRODUCIBILITY.md). The loaders read the sibling data directory.
 
 ## Verify the extracted files
 

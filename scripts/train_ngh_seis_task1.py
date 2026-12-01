@@ -1,4 +1,4 @@
-"""Train the standard U-Net baseline for Task 1: Vp and acoustic impedance."""
+"""Train acoustic-property reconstruction models (manuscript Task 2)."""
 
 from __future__ import annotations
 
@@ -197,12 +197,13 @@ def main() -> None:
     parser.add_argument("--model", choices=MODEL_NAMES, default="unet")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--base-channels", type=int, default=32)
-    parser.add_argument("--learning-rate", type=float, default=8e-4)
+    parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--loss", choices=("mae", "mse", "smoothl1"), default="smoothl1")
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--seed", type=int, default=20260824)
     parser.add_argument("--amp", action="store_true")
     parser.add_argument("--cache", action="store_true")
+    parser.add_argument("--saturation-priors", type=Path, help="Directory of normalized IID out-of-fold Sh and Sg predictions")
     parser.add_argument("--protocol", choices=("iid", "structural-ood"), default="iid")
     parser.add_argument("--ood-fold", type=str)
     args = parser.parse_args()
@@ -232,6 +233,7 @@ def main() -> None:
         seed=args.seed,
         num_workers=args.num_workers,
         cache=args.cache,
+        saturation_priors=args.saturation_priors,
         protocol=args.protocol,
         ood_fold=args.ood_fold,
     )
@@ -240,7 +242,7 @@ def main() -> None:
     test_loader = make_ngh_seis_task1_loader(args.release, "test", **loader_options)
     model = build_benchmark_model(
         args.model,
-        in_channels=2,
+        in_channels=4 if args.saturation_priors else 2,
         out_channels=2,
         base_channels=args.base_channels,
         output_activation="identity",
@@ -300,10 +302,10 @@ def main() -> None:
         )
     result = {
         "dataset": "NGH-Seis v1.0",
-        "task": "Task 1 acoustic-property reconstruction",
+        "task": "Acoustic-property reconstruction (manuscript Task 2)",
         "model": args.model,
         "parameter_count": parameter_count,
-        "input_channels": ["conditioned_RTM", "migration_Vp"],
+        "input_channels": ["conditioned_RTM", "migration_Vp"] + (["predicted_Sh", "predicted_Sg"] if args.saturation_priors else []),
         "network_targets": ["standardized_delta_Vp", "standardized_log_AI_residual"],
         "reported_outputs": ["Vp_true", "AI_true"],
         "mask_is_input": False,

@@ -7,3 +7,4 @@ torchvision==0.20.1
 pytest>=8,<9
 deepwave==0.0.27
 jupyterlab>=4,<5
+requests>=2.31,<3

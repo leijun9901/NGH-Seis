@@ -1,4 +1,4 @@
-"""Train an NGH-Seis v1.0 baseline for Task 2 saturation estimation."""
+"""Train saturation-estimation models (manuscript Task 1)."""
 
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ def main() -> None:
     )
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--base-channels", type=int, default=32)
-    parser.add_argument("--learning-rate", type=float, default=8e-4)
+    parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--loss", choices=("mae", "mse", "smoothl1"), default="smoothl1")
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--seed", type=int, default=20260824)
@@ -173,7 +173,7 @@ def main() -> None:
         test_metrics = run_epoch(model, test_loader, device, args.loss, amp=args.amp)
         zero_metrics = run_epoch(model, test_loader, device, args.loss, amp=args.amp, zero=True)
     result = {
-        "dataset": "NGH-Seis v1.0", "task": "Task 2", "model": args.model, "parameter_count": parameter_count,
+        "dataset": "NGH-Seis v1.0", "task": "Saturation estimation (manuscript Task 1)", "model": args.model, "parameter_count": parameter_count,
         "input_channels": input_channels, "output_channels": 2, "mask_is_input": False,
         "input_variables": ["conditioned_RTM", "migration_Vp"] if args.include_migration_vp else ["conditioned_RTM"],
         "epochs": args.epochs, "best_epoch": best_epoch,

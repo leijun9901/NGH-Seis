@@ -32,6 +32,7 @@ class NGHSeisTask1Dataset(Dataset):
         split: str,
         *,
         augment: bool = False,
+        saturation_priors: Path | None = None,
         cache: bool = False,
         protocol: str = "iid",
         ood_fold: str | None = None,
@@ -110,6 +111,9 @@ class NGHSeisTask1Dataset(Dataset):
         )
         if any(not np.isfinite(value) or value <= 0.0 for value in values):
             raise ValueError("Invalid Task 1 calibration")
+        self.saturation_priors = saturation_priors
+        if saturation_priors is not None and protocol != "iid":
+            raise ValueError("The released saturation prior protocol uses the fixed IID split")
         self.augment = bool(augment)
         self.cache_enabled = bool(cache)
         self._cache: dict[int, dict[str, np.ndarray]] = {}
@@ -176,6 +180,14 @@ class NGHSeisTask1Dataset(Dataset):
             "mask": mask[None].astype(np.float32),
             "reservoir_mask": reservoir[None].astype(np.float32),
         }
+        if self.saturation_priors is not None:
+            prior_path = self.saturation_priors / f"{int(record['candidate_id']):04d}.npy"
+            prior = np.load(prior_path, allow_pickle=False)
+            if prior.shape != arrays["input"].shape or not np.isfinite(prior).all():
+                raise ValueError(f"Invalid predicted saturation fields in {prior_path}")
+            if prior.min() < 0 or prior.max() > 1:
+                raise ValueError(f"Expected normalized sigmoid outputs in {prior_path}")
+            arrays["input"] = np.concatenate((arrays["input"], prior.astype(np.float32) * valid[None]))
         if self.cache_enabled:
             self._cache[index] = arrays
         return arrays
@@ -200,12 +212,14 @@ def make_ngh_seis_task1_loader(
     cache: bool = False,
     protocol: str = "iid",
     ood_fold: str | None = None,
+    saturation_priors: Path | None = None,
 ) -> DataLoader:
     dataset = NGHSeisTask1Dataset(
         release_root,
         split,
         augment=split == "train",
         cache=cache and num_workers == 0,
+        saturation_priors=saturation_priors,
         protocol=protocol,
         ood_fold=ood_fold,
     )

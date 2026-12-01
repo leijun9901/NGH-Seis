@@ -1,8 +1,4 @@
-"""Hydrate/free-gas rock-physics mapping.
-
-This is a transparent controlled model for pipeline validation.  Its constants
-must be calibrated and justified before producing the released benchmark.
-"""
+"""Effective-solid and dry-frame parameterization for the NGH-Seis acoustic benchmark."""
 
 from __future__ import annotations
 

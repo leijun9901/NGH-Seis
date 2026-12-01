@@ -1,100 +1,56 @@
-# Reproducibility
+# Benchmark reproduction
 
-Verification is separated into installation, data integrity, checkpoint evaluation and fresh training. Passing one stage does not imply that the others have passed.
+Use the [full Science Data Bank release](https://doi.org/10.57760/sciencedb.013j7) for training. In the commands below, replace DATA/metadata with the extracted metadata directory. On Windows each command may be run as one line. The published filenames retain the original task indices: train_ngh_seis_task2.py trains manuscript Task 1 (saturation); train_ngh_seis_task1.py trains manuscript Task 2 (acoustic properties).
 
-The reviewer-revision audit verified all 4,000 files in the authors' frozen local release against the SHA-256 manifest. This was not a fresh full download from Science Data Bank. Evaluation of the original IID DeepLabV3+ checkpoints reproduced all recorded test metrics exactly on CUDA (PyTorch 2.5.1, RTX 4070). Public IID U-Net checkpoints and hash-verified lossless evaluation-field subsets for all fixed IID test samples are distributed with the [versioned release](https://github.com/leijun9901/NGH-Seis/releases/tag/v1.0.0); see [the one-command evaluation](REPORTED_RESULT_REPRODUCTION.md). These compact derived NPZs preserve the required array values but are not complete original NPZ containers.
-
-One fresh random-initialization 100-epoch DeepLabV3+ run per task also completed with the original settings and locally verified full dataset. Task 1 Vp/AI MAE changed from 42.87268/0.111304 to 43.22837/0.112979 (m/s and MRayl). Task 2 Sh/Sg Dice changed from 0.870144/0.772780 to 0.869419/0.766617. Original results remain unchanged. This single rerun is not bitwise identical and does not establish statistical equivalence or seed robustness. Exact commands, environment and all differences are in `metadata/fresh_training_reproduction.json`.
-
-## Level 0 — synthetic smoke test
-
-Purpose: verify installation, model construction and one forward/backward update without downloading the dataset.
+## Tables 4–6
 
 ```bash
-python scripts/smoke_test.py --synthetic --model all
+python scripts/reproduce_manuscript.py --device cpu
 ```
 
-This checks execution only; it does not validate trained model accuracy.
+Downloads the compact test fields and two revised IID U-Net checkpoints, checks file hashes and the fixed split, and compares physical metrics with the published precision. Detailed results and differences in rounded values are in `outputs/manuscript/`. For saturation the reference MAEs are 0.00249 (hydrate) and 0.000416 (free gas), and Dice values are 0.868 and 0.765. For acoustic reconstruction the reference MAEs are 49.99 m/s and 0.132 MRayl. The original checkpoint evaluation is preserved [at its release](https://github.com/leijun9901/NGH-Seis/releases/tag/v1.0.0).
 
-The revision audit installed `requirements.txt` in a new Windows Python 3.12 virtual environment, passed `pip check`, and passed this command for all three models. The same environment also passed the released-data smoke test on realization 0017 for both tasks (one forward/backward/update per model and task). This does not establish training determinism, a full remote download or GitHub Actions status.
-
-## Level 1 — real Science Data Bank data loading
-
-Purpose: verify anonymous access, extracted layout, release metadata and one-realization loading for both tasks.
+Train from initialization with the full release:
 
 ```bash
-python scripts/verify_scientific_data_release.py \
-  /path/to/NGH-Seis_v1.0 \
-  /path/to/NGH-Seis_v1.0/metadata/accepted_manifest.json
-
-python scripts/smoke_test.py /path/to/NGH-Seis_v1.0 --model all
+python scripts/train_ngh_seis_task2.py --release DATA/metadata --model unet --learning-rate 0.001 --epochs 100 --batch-size 8 --seed 20260824 --amp --output outputs/saturation
+python scripts/train_ngh_seis_task1.py --release DATA/metadata --model unet --learning-rate 0.001 --epochs 100 --batch-size 8 --seed 20260824 --amp --output outputs/acoustic
 ```
 
-Add `--mode sha256` to verify the complete contents rather than only file sizes. The loaders use the quantitative RTM, the frozen masks and the archived saturation fractions.
+Select `resunet` or `deeplabv3plus` for the other architectures. For a held-out family add `--protocol structural-ood --ood-fold FOLD_NAME` and specify a separate output directory. The corresponding fold determines the training calibration. Models use validation-selected checkpoints and a fixed 100-epoch budget. Independent retraining may produce numerical differences. See the [recorded DeepLabV3+ reruns](../metadata/fresh_training_reproduction.json).
 
-## Level 2 — reference benchmark reproduction
-
-Purpose: reproduce the documented IID and structural-OOD benchmark protocols using the frozen splits and training-only calibrations.
+## Position-wise mean and Table 7
 
 ```bash
-python scripts/train_ngh_seis_task1.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --model unet \
-  --learning-rate 0.0008 --epochs 100 --batch-size 8 --seed 20260824 --amp \
-  --output outputs/task1_iid_unet
-
-python scripts/train_ngh_seis_task2.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --model unet \
-  --learning-rate 0.0008 --epochs 100 --batch-size 8 --seed 20260824 --amp \
-  --output outputs/task2_iid_unet
+python scripts/position_template_baseline.py --release DATA/metadata --methods mean --output outputs/position_mean.json
+python scripts/run_task1_input_ablation.py --release DATA/metadata --mode rtm_plus_smooth_v --learning-rate 0.0008 --epochs 100 --batch-size 8 --seed 20260824 --amp --output outputs/ablation_both
 ```
 
-For IID `resunet` and `deeplabv3plus`, change the model and use `--learning-rate 0.001`. Every structural-OOD run, including U-Net, uses `--learning-rate 0.001` together with `--protocol structural-ood --ood-fold FOLD_NAME` and a distinct output directory. Both IID U-Net runs used 0.0008; the other 34 formal runs used 0.001. These are the original settings, not a uniformly tuned architecture comparison. The script default of 0.0008 alone is insufficient to reproduce the other configurations.
+Use separate outputs for `smooth_v_only` and `rtm_only`. Table 7 uses absolute velocity and log-impedance targets, zeroing each omitted input. Its three ablations retain their original learning rate of 0.0008.
 
-The formal results use the default masked Smooth L1 loss. Keep the original loss when reproducing them. The seed, AMP option and learning rate should be explicit in saved commands.
-
-## Position-wise mean baseline
+## Figure 8 and saturation-assisted reconstruction
 
 ```bash
-python scripts/position_template_baseline.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --methods mean --output outputs/position_mean.json
+python scripts/plot_saturation_assisted_example.py
 ```
 
-This fits each spatial template using only the relevant training partition and evaluates IID plus all five structural-OOD folds. It does not fit templates on test samples.
-
-## Absolute-target input ablation
+This redraws the published comparison from the archived [sample fields](../examples/figure8/sample_0017.npz). For model training and inference from the full release, first train the two-input DeepLabV3+ acoustic baseline with the Table 6 command above (`--model deeplabv3plus --output outputs/baseline`). Then run:
 
 ```bash
-python scripts/run_task1_input_ablation.py \
-  --release /path/to/NGH-Seis_v1.0/metadata \
-  --mode rtm_plus_smooth_v --learning-rate 0.0008 \
-  --epochs 100 --batch-size 8 --seed 20260824 --amp \
-  --output outputs/ablation_rtm_plus_smooth_v
+python scripts/generate_saturation_priors.py --release DATA/metadata --output outputs/priors
+python scripts/train_ngh_seis_task1.py --release DATA/metadata --model deeplabv3plus --saturation-priors outputs/priors --learning-rate 0.001 --epochs 100 --batch-size 8 --seed 20260824 --amp --output outputs/assisted
+python scripts/compare_saturation_assistance.py --release DATA/metadata --priors outputs/priors --baseline outputs/baseline/best.pt --assisted outputs/assisted/best.pt --output outputs/paired
+python scripts/plot_saturation_assisted_example.py --fields outputs/paired/sample_0017.npz --output outputs/paired/figure8.png
 ```
 
-Repeat with `smooth_v_only` and `rtm_only`. The missing channel is zeroed and both outputs predict standardized absolute targets, as in the manuscript ablation; this is distinct from the residual-target formal Task 1 benchmark.
+The five saturation models use the [fixed IID folds and 72-epoch schedule](../metadata/saturation_prior_protocol.json), CUDA AMP, and a shared amplitude calibration calculated from the IID training partition. The schedule was selected in the original saturation validation run. Each training realization receives only its held-out prediction. Validation and test use the average of five sigmoid outputs. The acoustic loader appends normalized predicted Sh and Sg after applying the same spatial support, before joint horizontal augmentation. The paired evaluation recomputes zero-saturation backgrounds, regional anomaly categories and pixel-weighted MAEs across the fixed test split. See the [reference regional results](../metadata/saturation_assistance_results.json). Comparison concerns a single seed in this synthetic benchmark.
 
-## Evaluate an archived checkpoint
+## Property mapping and imaging validation
 
 ```bash
-python scripts/evaluate_checkpoint.py \
-  --release /path/to/NGH-Seis_v1.0/metadata --task 1 \
-  --checkpoint /path/to/task1_iid_deeplabv3plus/best.pt \
-  --expected /path/to/task1_iid_deeplabv3plus/result.json \
-  --output outputs/task1_checkpoint_evaluation.json
+python scripts/check_property_sensitivity.py
 ```
 
-Use `--task 2` with the corresponding Task 2 checkpoint and result file. The two original IID U-Net checkpoints are public release assets, separate from the Science Data Bank dataset archive. Use the U-Net filenames from the versioned release when following this example. Checkpoint evaluation and random-initialization training are distinct checks.
+The calculation evaluates 144 saturation curves and 32 prescribed property states. Its single-parameter comparisons give maximum absolute Vp changes of 192.98 m/s for critical porosity and 226.66 m/s for the frame exponent relative to the nominal settings. This measures sensitivity within the generator.
 
-## Frozen conventions
-
-- Task 1 inputs: `input_rtm_conditioned_unscaled` and `migration_Vp`.
-- Task 1 targets: `Vp` update and log acoustic-impedance residual using training-only calibration.
-- Task 2 input: `input_rtm_conditioned_unscaled` only.
-- Task 2 targets: `Sh` and `Sg` fractions.
-- Model selection uses validation loss; test partitions are not used for calibration or selection.
-- `valid_mask` and `loss_mask` are metadata/evaluation masks, not input channels.
-
-The fixed structural-OOD folds test geological-family shift within this acoustic simulator. They do not test noise, acquisition changes or synthetic-to-field transfer.
+[Geological interface controls](IMAGING_VALIDATION.md) · [Noise addition](NOISE_SENSITIVITY.md) · [Data access and checksums](DATA_ACCESS.md) · [Quick start](QUICKSTART.md)

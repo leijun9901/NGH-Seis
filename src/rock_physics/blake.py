@@ -1,11 +1,4 @@
-"""Literature-bounded acoustic prior for Blake Ridge models.
-
-This module deliberately avoids the term "well calibrated": the downloaded
-EW0008 volume is aligned to ODP Leg 164 regional knowledge, but no well tie is
-used here.  The soft-frame parameters reproduce the first-order velocity and
-density envelope of high-porosity deep-marine muds and keep every constant in
-the released metadata.
-"""
+"""Regional-prior acoustic property mapping used to generate NGH-Seis v1.0."""
 
 from __future__ import annotations
 

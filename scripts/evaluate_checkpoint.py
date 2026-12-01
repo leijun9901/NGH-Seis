@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--task", choices=("1", "2"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected", type=Path)
+    parser.add_argument("--saturation-priors", type=Path, help="IID acoustic model with four input channels")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     args = parser.parse_args()
     torch.set_num_threads(4)
@@ -37,14 +38,17 @@ def main():
     fold = config.get("ood_fold")
     first_task = args.task == "1"
     use_amp = bool(config.get("amp", False)) and device.type == "cuda"
-    channels = 2 if first_task else 1
+    if args.saturation_priors and not first_task:
+        parser.error("Saturation priors apply only to acoustic reconstruction")
+    channels = (4 if args.saturation_priors else 2) if first_task else 1
     model = build_benchmark_model(config["model"], in_channels=channels,
         out_channels=2, base_channels=config["base_channels"],
         output_activation="identity" if first_task else "sigmoid").to(device)
     model.load_state_dict(saved["model"])
     maker = make_ngh_seis_task1_loader if first_task else make_ngh_seis_task2_loader
     loader = maker(args.release, "test", batch_size=config["batch_size"],
-        num_workers=0, seed=config["seed"], cache=False, protocol=protocol, ood_fold=fold)
+        num_workers=0, seed=config["seed"], cache=False, protocol=protocol, ood_fold=fold,
+        **({"saturation_priors": args.saturation_priors} if first_task else {}))
     with torch.no_grad():
         if first_task:
             metrics = evaluate_task1(model, loader, device, loader.dataset.calibration,

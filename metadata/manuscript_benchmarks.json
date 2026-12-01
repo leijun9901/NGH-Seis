@@ -1,0 +1,88 @@
+{
+  "dataset_doi": "10.57760/sciencedb.013j7",
+  "checkpoint_base_url": "https://github.com/leijun9901/NGH-Seis/releases/download/manuscript-benchmarks/",
+  "tasks": {
+    "1": {
+      "property": "saturation",
+      "archive_task": 2,
+      "checkpoint": "iid_saturation_unet.pt",
+      "asset": {
+        "size_bytes": 31111614,
+        "sha256": "9d8aafc0503d48b194b5a5160c0bc98835c4dc09b88f4150ea97e551db6aa124",
+        "parts": [
+          {
+            "name": "iid_saturation_unet.pt.part001",
+            "size_bytes": 8388608,
+            "sha256": "8e94605ff2470cf398b4def593cefe721e415f1c211ba198506f96c7b8ea6c57"
+          },
+          {
+            "name": "iid_saturation_unet.pt.part002",
+            "size_bytes": 8388608,
+            "sha256": "f6a53c9bd97e65fb049a380abd9038e4c04aa73d2be25e2ab80af9f5c5e267d6"
+          },
+          {
+            "name": "iid_saturation_unet.pt.part003",
+            "size_bytes": 8388608,
+            "sha256": "7f9717e00622b7a07716dbf7c38368700b3034944e490f5dc8da61ee1783926c"
+          },
+          {
+            "name": "iid_saturation_unet.pt.part004",
+            "size_bytes": 5945790,
+            "sha256": "921a69f100a8bcb1a310c944c65391ed0e6317e7d78fc53e9b40516025f14f01"
+          }
+        ]
+      },
+      "reported": {
+        "Sh_MAE": 0.00249,
+        "Sh_Dice": 0.868,
+        "Sg_MAE": 0.000416,
+        "Sg_Dice": 0.765
+      },
+      "decimal_places": {
+        "Sh_MAE": 5,
+        "Sh_Dice": 3,
+        "Sg_MAE": 6,
+        "Sg_Dice": 3
+      }
+    },
+    "2": {
+      "property": "acoustic",
+      "archive_task": 1,
+      "checkpoint": "iid_acoustic_unet.pt",
+      "asset": {
+        "size_bytes": 31112522,
+        "sha256": "5f6a8a14704c57fe799c104228fe04f591289fef4a99091fa2f3e643f47dcff1",
+        "parts": [
+          {
+            "name": "iid_acoustic_unet.pt.part001",
+            "size_bytes": 8388608,
+            "sha256": "f79050377a8668f39dc21d4aaf473a8ed057ae89d8f068b348d7780347d0d8ef"
+          },
+          {
+            "name": "iid_acoustic_unet.pt.part002",
+            "size_bytes": 8388608,
+            "sha256": "2b76ac6b759494ca0697428b228b786d4baced79489d6ed52e72476996ec0ad5"
+          },
+          {
+            "name": "iid_acoustic_unet.pt.part003",
+            "size_bytes": 8388608,
+            "sha256": "ed50368568c3a4f8e2f4bfd624f1584436dc6a7b47efb5fdd1bb737b87979ed4"
+          },
+          {
+            "name": "iid_acoustic_unet.pt.part004",
+            "size_bytes": 5946698,
+            "sha256": "1dbc8af5f0fbb7df6f9ad783eec2346bc474887c62ce6dd8cc3ab1ecf7279ac4"
+          }
+        ]
+      },
+      "reported": {
+        "all_Vp_mps_MAE": 49.99,
+        "all_AI_MRayl_MAE": 0.132
+      },
+      "decimal_places": {
+        "all_Vp_mps_MAE": 2,
+        "all_AI_MRayl_MAE": 3
+      }
+    }
+  }
+}

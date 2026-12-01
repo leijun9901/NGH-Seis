@@ -17,7 +17,7 @@ This command does not require the dataset:
 python scripts/smoke_test.py --synthetic --model all
 ```
 
-Validation status: pending final clean-environment reproducibility audit.
+This checks model execution on synthetic inputs.
 
 ## Obtain the dataset
 
@@ -38,13 +38,4 @@ python examples/inspect_ngh_seis_sample.py \
 
 Candidate identifiers can contain gaps, so choose a filename that exists in the downloaded manifest.
 
-## Start an IID benchmark
-
-```bash
-python scripts/train_ngh_seis_task1.py \
-  --release outputs/NGH-Seis_v1.0/metadata \
-  --model unet \
-  --output outputs/task1_iid_unet
-```
-
-Use the corresponding `train_ngh_seis_task2.py` entry point for Task 2. See `docs/REPRODUCIBILITY.md` before attempting full or structural-OOD runs.
+For the revised benchmarks, see [training and evaluation](REPRODUCIBILITY.md).

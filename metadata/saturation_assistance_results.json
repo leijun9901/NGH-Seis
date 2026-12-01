@@ -1,0 +1,85 @@
+{
+  "realizations": 100,
+  "protocol": "Fixed IID test; DeepLabV3+; regional category counts classify the signed mean relative to a zero-saturation background.",
+  "categories": {
+    "hydrate_only_Vp_m_s": {
+      "realizations": 100,
+      "baseline": {
+        "under": 66,
+        "over": 13,
+        "comparable": 15,
+        "reversed": 6
+      },
+      "assisted": {
+        "under": 36,
+        "comparable": 33,
+        "over": 28,
+        "reversed": 3
+      }
+    },
+    "hydrate_only_AI_MRayl": {
+      "realizations": 100,
+      "baseline": {
+        "under": 43,
+        "comparable": 14,
+        "over": 24,
+        "reversed": 15,
+        "near_zero_or_undefined": 4
+      },
+      "assisted": {
+        "under": 29,
+        "comparable": 25,
+        "reversed": 10,
+        "over": 34,
+        "near_zero_or_undefined": 2
+      }
+    },
+    "gas_only_Vp_m_s": {
+      "realizations": 99,
+      "baseline": {
+        "reversed": 41,
+        "under": 33,
+        "comparable": 8,
+        "over": 16,
+        "near_zero_or_undefined": 1
+      },
+      "assisted": {
+        "reversed": 23,
+        "under": 26,
+        "comparable": 16,
+        "over": 32,
+        "near_zero_or_undefined": 2
+      }
+    },
+    "gas_only_AI_MRayl": {
+      "realizations": 99,
+      "baseline": {
+        "reversed": 41,
+        "under": 27,
+        "over": 20,
+        "comparable": 10,
+        "near_zero_or_undefined": 1
+      },
+      "assisted": {
+        "reversed": 27,
+        "comparable": 12,
+        "under": 20,
+        "over": 40
+      }
+    }
+  },
+  "metrics": {
+    "original": {
+      "all_Vp_mps_MAE": 42.87268123225162,
+      "all_AI_MRayl_MAE": 0.11130370452719689,
+      "reservoir_Vp_mps_MAE": 45.779270006671666,
+      "reservoir_AI_MRayl_MAE": 0.09723584897876274
+    },
+    "prior": {
+      "all_Vp_mps_MAE": 43.194289096000496,
+      "all_AI_MRayl_MAE": 0.11596009800234962,
+      "reservoir_Vp_mps_MAE": 34.40243116131549,
+      "reservoir_AI_MRayl_MAE": 0.0841037873513072
+    }
+  }
+}
