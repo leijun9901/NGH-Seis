@@ -5,7 +5,6 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-from urllib.request import urlopen
 
 import matplotlib
 
@@ -14,6 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
+import requests
 from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.signal import hilbert
 
@@ -30,14 +30,15 @@ def verify(path, record):
         raise ValueError(f"SHA-256 mismatch for {path}")
 
 
-def borehole_data(records, directory):
+def borehole_data(records, directory, session):
     directory.mkdir(parents=True, exist_ok=True)
     observations = []
     for record in records:
         path = directory / record["file"]
         if not path.exists():
-            with urlopen(record["url"], timeout=60) as response:
-                content = response.read()
+            response = session.get(record["url"], timeout=60)
+            response.raise_for_status()
+            content = response.content
             if hashlib.sha256(content).hexdigest() != record["sha256"]:
                 raise ValueError(f"Unexpected download for {path.name}")
             path.write_bytes(content)
@@ -286,7 +287,9 @@ def main():
     ]
     args.output.mkdir(parents=True, exist_ok=True)
     if args.figure in ("both", "S2"):
-        observations = borehole_data(sources["odp"], args.logs)
+        with requests.Session() as session:
+            session.mount("https://", requests.adapters.HTTPAdapter(max_retries=3))
+            observations = borehole_data(sources["odp"], args.logs, session)
         profiles = velocity_profiles(args.release, manifest)
         np.savez_compressed(args.output / "velocity_envelopes.npz", **profiles)
         with (args.output / "odp_velocity_observations.csv").open(
