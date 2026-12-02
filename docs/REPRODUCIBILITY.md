@@ -45,6 +45,10 @@ python scripts/plot_saturation_assisted_example.py --fields outputs/paired/sampl
 
 The five saturation models use the [fixed IID folds and 72-epoch schedule](../metadata/saturation_prior_protocol.json), CUDA AMP, and a shared amplitude calibration calculated from the IID training partition. The schedule was selected in the original saturation validation run. Each training realization receives only its held-out prediction. Validation and test use the average of five sigmoid outputs. The acoustic loader appends normalized predicted Sh and Sg after applying the same spatial support, before joint horizontal augmentation. The paired evaluation recomputes zero-saturation backgrounds, regional anomaly categories and pixel-weighted MAEs across the fixed test split. See the [reference regional results](../metadata/saturation_assistance_results.json). Comparison concerns a single seed in this synthetic benchmark.
 
+The assisted comparison adds five 72-epoch Task 1 fits (360 fold-epochs on overlapping training subsets). For each validation or test realization, the five saturation predictions are averaged before one acoustic-model prediction. The downloadable revised checkpoints cover the two IID U-Net baselines. The individual [regional anomaly results](../metadata/saturation_assistance_regional_means.csv) and the Figure 8 fields can be inspected directly. To reproduce the assisted model predictions from the inputs, use the training commands above.
+
+The archived benchmark source is [revision 9b841ed](https://github.com/leijun9901/NGH-Seis/tree/9b841ed7fb6056e107b39c54c3ac417cb8032e49). The corresponding downloadable evaluation assets are attached to the [manuscript-benchmarks release](https://github.com/leijun9901/NGH-Seis/releases/tag/manuscript-benchmarks). The [S2/S3 reconstruction instructions](IMAGING_VALIDATION.md#rebuild-figures-s2-and-s3) accompany the field-comparison scripts.
+
 ## Property mapping and imaging validation
 
 ```bash

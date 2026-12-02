@@ -1,0 +1,62 @@
+{
+  "ngh_seis_doi": "10.57760/sciencedb.013j7",
+  "odp": [
+    {
+      "hole": "994D",
+      "file": "164-994D_sdt-ls-proc.dat",
+      "measurement": "processed_sonic_VP2",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/994D/standard/164-994D_sdt-ls-proc.dat",
+      "sha256": "d6fa2298646b7f63d055b4d96676809d015226427164ed10d9bbb642d71d632c",
+      "included": true
+    },
+    {
+      "hole": "994D",
+      "file": "164-994D_vsp-whoi.dat",
+      "measurement": "VSP_velocity",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/994D/3rdparty/vsp/164-994D_vsp-whoi.dat",
+      "sha256": "7227c5424db7da90d564cbc7323fce972ed901e4c09fbb5dab6abb4a87b982d6",
+      "included": true
+    },
+    {
+      "hole": "995B",
+      "file": "164-995B_sdt-ls-proc.dat",
+      "measurement": "processed_sonic_VP2",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/995B/standard/164-995B_sdt-ls-proc.dat",
+      "sha256": "19d6bcc539cff1b9ee5a8351820b66bb336f053a7997c0829be4c178cd881577",
+      "included": true
+    },
+    {
+      "hole": "995B",
+      "file": "164-995B_vsp-whoi.dat",
+      "measurement": "VSP_velocity",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/995B/3rdparty/vsp/164-995B_vsp-whoi.dat",
+      "sha256": "b1d3478eff1da3be58104c0db0d2005fd48b0e198a97ab604f662d4fe685f243",
+      "included": true
+    },
+    {
+      "hole": "997B",
+      "file": "164-997B_sdt-ls-proc.dat",
+      "measurement": "processed_sonic_VP2",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/997B/standard/164-997B_sdt-ls-proc.dat",
+      "sha256": "16255ab69509828a1ae4b0c1ea9afcd73730bc3a7a2e50787284cae706115d97",
+      "included": true
+    },
+    {
+      "hole": "997B",
+      "file": "164-997B_vsp-whoi.dat",
+      "measurement": "VSP_velocity",
+      "url": "https://mlp.ldeo.columbia.edu/data/odp/leg164/997B/3rdparty/vsp/164-997B_vsp-whoi.dat",
+      "sha256": "faf84729f8cec6aa07f8aa138b8f295c4afca2d846aaa60ab512b0da54dfc3c3",
+      "included": false
+    }
+  ],
+  "excluded_file_note": "The file labelled 997B VSP identifies Hole 995B in its header.",
+  "ew0008": {
+    "doi": "10.1594/IEDA/500090",
+    "file": "ar55.3504.ew0008.3d.3dmigration.segy",
+    "sha256": "33261c2c6dd5efec3da6aa1ac1e2b6107fcabe7e4c405dcde42401f44d70740d",
+    "crossline": 650,
+    "inline_first": 1,
+    "inline_last": 95
+  }
+}

@@ -8,6 +8,21 @@ The v1.0 metadata field `regional_basis` records the regional motivation for cho
 
 Supplementary Figure S2 compares both prescriptions with sonic logs from Holes 994D, 995B and 997B and with VSP velocities from 994D and 995B. The nominal 997B VSP file was excluded because its internal header identifies 995B. The smooth trend exceeds much of the shallow sonic record and misses the deeper VSP velocity decrease. The synthetic background is slower than parts of the sonic record at 300–500 m below the seafloor.
 
+## Rebuild Figures S2 and S3
+
+Extract the supporting files and training pairs from [NGH-Seis](https://doi.org/10.57760/sciencedb.013j7) into one release root. Obtain `ar55.3504.ew0008.3d.3dmigration.segy` from the [EW0008 data record](https://doi.org/10.1594/IEDA/500090). The [source manifest](../metadata/field_comparison_sources.json) lists the original filenames, identifiers and SHA-256 checksums, with individual download URLs for the ODP files.
+
+```bash
+python scripts/plot_field_comparisons.py --figure S2 --release DATA --logs outputs/odp
+python scripts/plot_field_comparisons.py --figure S3 --release DATA --segy PATH/ar55.3504.ew0008.3d.3dmigration.segy
+```
+
+S2 downloads missing ODP files, verifies their hashes and the 1,000 training pairs, and pools the 95 physical traces by seafloor-relative depth. The envelopes give the 5th and 95th percentiles for background (Sh < 0.01) and hydrate-bearing cells (Sh ≥ 0.01), both with Sg < 0.003. Sonic VP2 is converted from km/s to m/s. VSP velocities are read in m/s at their reported depths.
+
+S3 uses all 95 traces of crossline 650 in inline order 1–95. On each trace the seafloor pick is the maximum of the Hilbert envelope in the 2,550–3,400 m search window, smoothed laterally with a nine-trace median filter and a Gaussian filter (σ = 3 traces). The 512-sample display begins 64 samples above the pick at 3 m spacing. The field tile is scaled by its absolute-amplitude 99.5th percentile and clipped to [−1, 1]. The synthetic panel uses the released display field `input_rtm_display_only[:, :95]` for candidate 0017.
+
+Both commands write PNG and PDF figures and the plotted numerical data under `outputs/field_comparisons/`. S3 also saves the 95 seafloor picks in metres.
+
 ## Definitions
 
 - **Geometric BSR:** archived `bsr_m - seafloor_m`. This prescribed reference need not be a material discontinuity or an observable BSR. Hydrate/gas coexistence and leakage prevent equating it with every reservoir edge.
